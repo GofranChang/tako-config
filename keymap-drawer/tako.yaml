@@ -31,7 +31,7 @@ layers:
   - t: ''''
     h: Win
   - t: Z
-    h: WIN Button
+    h: Hold Scroll
   - t: X
     h: AltGr
   - C
@@ -159,17 +159,17 @@ layers:
   - Ctrl
   - Alt
   - Win
+  - Ctl+Z
+  - Ctl+X
+  - Ctl+C
+  - Ctl+V
+  - Ctl+Y
+  - Ctl+Y
+  - Ctl+V
+  - Ctl+C
+  - Ctl+X
   - t: Ctl+Z
     type: held
-  - Ctl+X
-  - Ctl+C
-  - Ctl+V
-  - Ctl+Y
-  - Ctl+Y
-  - Ctl+V
-  - Ctl+C
-  - Ctl+X
-  - Ctl+Z
   - Mouse 1
   - Mouse 2
   - Mouse 2
@@ -423,7 +423,7 @@ layers:
   - t: ''''
     h: Ctrl
   - t: Z
-    h: MAC Button
+    h: Hold Scroll
   - t: X
     h: AltGr
   - C
@@ -551,17 +551,17 @@ layers:
   - Cmd
   - Alt
   - Ctrl
+  - Gui+Z
+  - Gui+X
+  - Gui+C
+  - Gui+V
+  - Sft+Gui+Z
+  - Sft+Gui+Z
+  - Gui+V
+  - Gui+C
+  - Gui+X
   - t: Gui+Z
     type: held
-  - Gui+X
-  - Gui+C
-  - Gui+V
-  - Sft+Gui+Z
-  - Sft+Gui+Z
-  - Gui+V
-  - Gui+C
-  - Gui+X
-  - Gui+Z
   - Mouse 1
   - Mouse 2
   - Mouse 2

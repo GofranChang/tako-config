@@ -7,6 +7,9 @@ draw_config:
   shrink_wide_legends: 6
 parse_config:
   raw_binding_map:
+    '&tako_z_scroll 0 Z':
+      t: Z
+      h: Hold Scroll
     '&drgscrl': Hold Scroll
     '&ptr_spd 0 3': Pointer -
     '&ptr_spd 0 4': Pointer +

@@ -14,7 +14,7 @@
 |---|---|---|---|---|---|---|---|---|---|
 | Q | W | E | R | T | Y | U | I | O | P |
 | A / Win | S / Alt | D / Ctrl | F / Shift | G | H | J / Shift | K / Ctrl | L / Alt | &#x27; / Win |
-| Z / WIN Button | X / AltGr | C | V | B | N | M | , | . / AltGr | / / WIN Button |
+| Z / Hold Scroll | X / AltGr | C | V | B | N | M | , | . / AltGr | / / WIN Button |
 
 拇指键（左至右）：SPACE / WIN Nav；TAB / WIN Mouse；RET / WIN Sym；BSPC / WIN Num。
 
@@ -157,9 +157,13 @@ I²C 使用 100 kHz / 地址 `0x2a`，右侧 SPI1 和显示关闭。Cirque 本�
 
 右上角区域轻触后抬手触发右键，其他区域轻触仍为左键。右键区域为绝对坐标宽 520、高 420，按实际安装方向判断，跟随 X/Y 翻转；轻触需在 180 ms 内完成且移动不超过 12，减少滑动时误判点击；接触压力门槛保持 6，正常移动无需更用力。滑动仍正常移动光标，Z 按住滚动和 A/G 滚动调速保留。此项只需更新右侧 Cirque 固件，接收端需保持配套的 packed-motion 版本。
 
+### 默认层 Z 滚动
+
+Win/Mac 默认层均支持：点按 Z 输入字母，按住超过 200 ms 后滑动触控板变成滚轮，松开恢复指针。原 Z 长按 Button 层入口被替换，斜杠长按入口保留。Mouse 层 Z 仍为直接按住滚动。更新 dongle 即可使用；有线左主方案更新左主固件。
+
 ### Mouse 层入口
 
-长按左侧 **Tab** 进入 Mouse 层，以下按键按 Base 层的实体位置查找；Win/Mac Mouse 层一致。Mouse 层 Q/T 控制指针速度、A/G 控制触控板滚动速度，Space 恢复默认速度；鼠标移动、滚轮按键、剪贴板、组合键和 Base 层 Z/X 长按功能保留。Mouse 层 A 原修饰键和 G 模式切换入口被替换，S/D/F 的修饰键保留。Mouse 层 Q 原先的 bootloader 入口移除，其他层的入口保留。
+长按左侧 **Tab** 进入 Mouse 层，以下按键按 Base 层的实体位置查找；Win/Mac Mouse 层一致。Mouse 层 Q/T 控制指针速度、A/G 控制触控板滚动速度，Space 恢复默认速度；鼠标移动、滚轮按键、剪贴板、组合键和 Base 层 X 长按功能保留，Z 改为点按字母、按住触控板滚动。Mouse 层 A 原修饰键和 G 模式切换入口被替换，S/D/F 的修饰键保留。Mouse 层 Q 原先的 bootloader 入口移除，其他层的入口保留。
 
 | 实体位置 | Mouse 层功能 |
 | --- | --- |
