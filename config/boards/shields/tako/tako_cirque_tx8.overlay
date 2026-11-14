@@ -1,4 +1,4 @@
-/* Keep the lower startup threshold confirmed in the runtime comparison. */
+/* Match the normal firmware tap/startup movement threshold. */
 &tako_cirque {
-    absolute-tap-max-movement = <20>;
+    absolute-tap-max-movement = <12>;
 };

@@ -51,7 +51,8 @@
         absolute-relative-multiplier = <3>;
         absolute-relative-divisor = <10>;
         absolute-tap-click-ms = <30>;
-        absolute-tap-max-movement = <20>;
+        absolute-tap-max-ms = <180>;
+        absolute-tap-max-movement = <12>;
         absolute-tap-drag-enable;
         absolute-tap-drag-timeout-ms = <300>;
         absolute-tap-drag-max-movement = <160>;
