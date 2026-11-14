@@ -78,11 +78,14 @@ function(tako_cirque_motion_packet)
         struct input_event axis = *evt;
         axis.type = INPUT_EV_REL;
         axis.code = INPUT_REL_X;
-        axis.value = tako_cirque_unpack_x(evt->value);
+        int16_t x = tako_cirque_unpack_x(evt->value);
+        int16_t y = tako_cirque_unpack_y(evt->value);
+        tako_scroll_axis_filter(&x, &y);
+        axis.value = x;
         axis.sync = false;
         input_handler(config, data, &axis);
         axis.code = INPUT_REL_Y;
-        axis.value = tako_cirque_unpack_y(evt->value);
+        axis.value = y;
         axis.sync = evt->sync;
         input_handler(config, data, &axis);
         return;
@@ -90,12 +93,26 @@ function(tako_cirque_motion_packet)
 
 ]=])
         string(PREPEND content "#include \"cirque_motion_packet.h\"\n")
+        string(PREPEND content "#include \"cirque_scroll_axis.h\"\n")
         string(REPLACE "${anchor}" "${expand}${anchor}" content "${content}")
         set(output "${PROJECT_BINARY_DIR}/tako-nxtkb-compat/input_listener.c")
         file(MAKE_DIRECTORY "${PROJECT_BINARY_DIR}/tako-nxtkb-compat")
         file(WRITE "${output}" "${content}")
         list(APPEND adapted "${output}")
         math(EXPR listener_count "${listener_count} + 1")
+      elseif(source MATCHES "/behaviors/behavior_drag_scroll\\.c$")
+        file(READ "${source}" content)
+        set(lock_anchor "drag_scroll_enabled = enabled;")
+        string(FIND "${content}" "${lock_anchor}" found)
+        if(found EQUAL -1)
+          message(FATAL_ERROR "Pinned drag-scroll session anchor missing")
+        endif()
+        string(REPLACE "${lock_anchor}" "${lock_anchor} tako_scroll_axis_reset();"
+          content "${content}")
+        string(PREPEND content "#include \"cirque_scroll_axis.h\"\n")
+        set(output "${PROJECT_BINARY_DIR}/tako-nxtkb-compat/behavior_drag_scroll.c")
+        file(WRITE "${output}" "${content}")
+        list(APPEND adapted "${output}")
       else()
         list(APPEND adapted "${source}")
       endif()
@@ -106,6 +123,7 @@ function(tako_cirque_motion_packet)
       message(FATAL_ERROR "Expected exactly one pinned ZMK input listener: ${candidate_sources}")
     endif()
     target_include_directories(app PRIVATE "${CMAKE_CURRENT_FUNCTION_LIST_DIR}")
+    list(APPEND adapted "${CMAKE_CURRENT_FUNCTION_LIST_DIR}/cirque_scroll_axis.c")
     set_property(TARGET app PROPERTY SOURCES "${adapted}")
   endif()
 endfunction()
