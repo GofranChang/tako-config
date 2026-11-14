@@ -42,7 +42,7 @@ function(tako_nxtkb_absolute_y)
 	pinnacle_absolute_logical_position(config, x, y, &logical_x, &logical_y,
 	                                   &width, &height);
 	return logical_x >= MAX(0, width - config->absolute_secondary_tap_area_width) &&
-	       logical_y >= MAX(0, height - config->absolute_secondary_tap_area_height);]=])
+	       logical_y <= MIN(height, config->absolute_secondary_tap_area_height);]=])
       set(tap_function "static bool pinnacle_absolute_point_in_lower_right(")
       foreach(anchor IN ITEMS tap_anchor tap_function)
         string(FIND "${content}" "${${anchor}}" found)
@@ -59,6 +59,9 @@ function(tako_nxtkb_absolute_y)
 ]=])
       string(REPLACE "${tap_function}" "${position_declaration}${tap_function}"
         content "${content}")
+      # Relocate the secondary click from lower-right to logical upper-right.
+      string(REPLACE "pinnacle_absolute_point_in_lower_right"
+        "pinnacle_absolute_point_in_upper_right" content "${content}")
       # Preserve subpixel movement before the receiver's speed processor.
       set(scale_anchor [=[static int16_t pinnacle_scale_absolute_delta(const struct device *dev, int32_t delta)
 {

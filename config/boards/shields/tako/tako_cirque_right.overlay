@@ -56,7 +56,7 @@
         absolute-tap-drag-enable;
         absolute-tap-drag-timeout-ms = <300>;
         absolute-tap-drag-max-movement = <160>;
-        /* Lower-right tap zone follows the corrected mounting orientation. */
+        /* Upper-right tap zone follows the corrected mounting orientation. */
         absolute-secondary-tap-area-width = <520>;
         absolute-secondary-tap-area-height = <420>;
         /* Start on the logical right/top edge; lock the axis until lift. */
