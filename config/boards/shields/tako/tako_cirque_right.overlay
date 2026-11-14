@@ -47,6 +47,8 @@
         sensitivity = "2x";
         data-mode = "absolute";
         idle-packets-count = <3>;
+        /* Hardware low-power mode after about 5 seconds without a finger. */
+        sleep-mode-enable;
         absolute-touch-min-z = <6>;
         absolute-relative-multiplier = <3>;
         absolute-relative-divisor = <10>;
