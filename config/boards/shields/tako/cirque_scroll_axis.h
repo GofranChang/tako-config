@@ -43,3 +43,5 @@ static inline void tako_pointer_precision_apply(struct tako_pointer_precision *s
     *x = sx / 2; *y = sy / 2;
     s->x = sx % 2; s->y = sy % 2;
 }
+
+uint32_t tako_scroll_axis_generation(void);

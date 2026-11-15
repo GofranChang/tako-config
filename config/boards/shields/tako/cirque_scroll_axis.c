@@ -16,3 +16,5 @@ void tako_scroll_axis_filter(int16_t *x, int16_t *y) {
     tako_pointer_precision_apply(&precision, layer == 5 || layer == 15,
                                  current_session, x, y);
 }
+
+uint32_t tako_scroll_axis_generation(void) { return (uint32_t)atomic_get(&session); }
