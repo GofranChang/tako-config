@@ -25,3 +25,21 @@ static inline void tako_scroll_axis_apply(struct tako_scroll_axis *s, bool enabl
 }
 void tako_scroll_axis_reset(void);
 void tako_scroll_axis_filter(int16_t *x, int16_t *y);
+
+/* Half-resolution precision mode, retaining fractional movement per axis. */
+struct tako_pointer_precision {
+    uint32_t session;
+    bool fine;
+    int32_t x, y;
+};
+static inline void tako_pointer_precision_apply(struct tako_pointer_precision *s,
+                                               bool fine, uint32_t session,
+                                               int16_t *x, int16_t *y) {
+    if (s->session != session || s->fine != fine) {
+        *s = (struct tako_pointer_precision){.session = session, .fine = fine};
+    }
+    if (!fine) { return; }
+    int32_t sx = *x + s->x, sy = *y + s->y;
+    *x = sx / 2; *y = sy / 2;
+    s->x = sx % 2; s->y = sy % 2;
+}

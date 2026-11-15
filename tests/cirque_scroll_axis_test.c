@@ -22,5 +22,28 @@ int main(void) {
     check(&s, true, 7, INT16_MAX, 0, INT16_MAX, 0); /* accumulation saturates */
     check(&s, true, 8, -11, -10, 0, 0);
     check(&s, true, 8, INT16_MIN, 0, INT16_MIN, 0);
+    struct tako_pointer_precision fine = {0};
+    int16_t x = 7, y = -9;
+    tako_pointer_precision_apply(&fine, false, 0, &x, &y);
+    assert(x == 7 && y == -9);
+    int32_t sum_x = 0, sum_y = 0;
+    for (int i = 0; i < 100; i++) {
+        x = 1; y = -1;
+        tako_pointer_precision_apply(&fine, true, 1, &x, &y);
+        sum_x += x; sum_y += y;
+    }
+    assert(sum_x == 50 && sum_y == -50);
+    x = 1; y = -1;
+    tako_pointer_precision_apply(&fine, true, 1, &x, &y);
+    assert(x == 0 && y == 0);
+    x = 1; y = -1;
+    tako_pointer_precision_apply(&fine, true, 2, &x, &y);
+    assert(x == 0 && y == 0); /* new Z hold clears prior fractional motion */
+    x = 7; y = -9;
+    tako_pointer_precision_apply(&fine, false, 2, &x, &y);
+    assert(x == 7 && y == -9);
+    x = 1; y = -1;
+    tako_pointer_precision_apply(&fine, true, 2, &x, &y);
+    assert(x == 0 && y == 0); /* leaving/re-entering Mouse clears fractions */
     return 0;
 }
