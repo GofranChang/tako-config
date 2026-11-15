@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Exercise actual dongle idle callbacks with a simulated clock, not a one-hour wait."""
+"""Exercise actual dongle idle callbacks with a simulated clock, not a 30-minute wait."""
 from pathlib import Path
 import re
 import subprocess
 import tempfile
 source=Path('config/boards/shields/tako/usb_display.c').read_text()
+assert re.search(r'#define DONGLE_SCREEN_IDLE_MS 1800000U', source)
 functions=[]
 for name in ('dongle_screen_idle_ms','dongle_note_input','dongle_screen_timeout','dongle_screen_init','dongle_pointer_activity'):
     m=re.search(r'static (?:uint32_t|void|int) '+name+r'\([^;]*?\)\s*\{',source)
@@ -17,7 +18,7 @@ prelude=r'''
 #include <stdint.h>
 #include <assert.h>
 #define ARG_UNUSED(x) (void)(x)
-#define DONGLE_SCREEN_IDLE_MS 3600000U
+#define DONGLE_SCREEN_IDLE_MS 1800000U
 #define K_MSEC(x) (x)
 #define K_NO_WAIT 0
 struct k_work { int unused; };
@@ -34,10 +35,10 @@ static void k_work_reschedule(struct delayed *p,uint32_t delay){ p->delay=delay;
 '''
 test=r'''
 int main(void){
- dongle_screen_init();assert(dongle_screen_expiry.delay==3600000);
- now=1800000;dongle_note_input();
- now=3600000;dongle_screen_timeout(0);assert(dongle_screen_expiry.delay==1800000);
- now=5400000;unsigned calls=display_policy_request.calls;
+ dongle_screen_init();assert(dongle_screen_expiry.delay==1800000);
+ now=900000;dongle_note_input();
+ now=1800000;dongle_screen_timeout(0);assert(dongle_screen_expiry.delay==900000);
+ now=2700000;unsigned calls=display_policy_request.calls;
  dongle_screen_timeout(0);assert(display_policy_request.calls==calls+1);
  dongle_screen_blank=1;now++;
  struct input_event ev={.value=1};dongle_pointer_activity(&ev);
@@ -52,4 +53,4 @@ with tempfile.TemporaryDirectory() as d:
  p=Path(d);(p/'test.c').write_text(prelude+'\n'.join(functions)+test)
  subprocess.run(['cc','-std=c99','-Wall','-Wextra','-Werror','-fsanitize=undefined',str(p/'test.c'),'-o',str(p/'test')],check=True)
  subprocess.run([str(p/'test')],check=True)
-print('Dongle screen timing: boot, ongoing input, one-hour expiry, pointer wake and clock wrap passed')
+print('Dongle screen timing: boot, ongoing input, 30-minute expiry, pointer wake and clock wrap passed')

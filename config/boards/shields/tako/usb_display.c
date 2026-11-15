@@ -32,9 +32,9 @@ static const struct device *display_led = DEVICE_DT_GET(DT_PARENT(DT_CHOSEN(zmk_
 static const uint8_t display_led_idx = DT_NODE_CHILD_IDX(DT_CHOSEN(zmk_display_led));
 #endif
 
-/* The dongle stays connected; only its display has a one-hour timeout. */
+/* The dongle stays connected; only its display has a 30-minute timeout. */
 #if IS_ENABLED(CONFIG_SHIELD_TAKO_DONGLE)
-#define DONGLE_SCREEN_IDLE_MS 3600000U
+#define DONGLE_SCREEN_IDLE_MS 1800000U
 static atomic_t dongle_last_input;
 static atomic_t dongle_screen_blank;
 static void request_display_policy(struct k_work *work);
