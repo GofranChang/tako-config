@@ -139,6 +139,7 @@ path.combo {
 <g transform="translate(140, 28)" class="key keypos-2">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key"/>
 <text x="0" y="0" class="key tap">E</text>
+<text x="0" y="24" class="key hold"><tspan style="font-size: 60%">Hold Scro…</tspan></text>
 </g>
 <g transform="translate(196, 44)" class="key keypos-3">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key"/>
@@ -219,8 +220,9 @@ path.combo {
 <g transform="translate(28, 193)" class="key keypos-20">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key"/>
 <text x="0" y="0" class="key tap">Z</text>
-<text x="0" y="24" class="key hold"><tspan style="font-size: 60%">Hold Scro…</tspan></text>
-</g>
+<a href="#WIN-Button">
+<text x="0" y="24" class="key hold layer-activator"><tspan style="font-size: 60%">WIN Button</tspan></text>
+</a></g>
 <g transform="translate(84, 157)" class="key keypos-21">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key"/>
 <text x="0" y="0" class="key tap">X</text>
@@ -301,6 +303,38 @@ path.combo {
 <a href="#WIN-Fun">
 <text x="422" y="315" class="combo hold layer-activator"><tspan style="font-size: 86%">WIN Fun</tspan></text>
 </a></g>
+<g class="combo combopos-2">
+<rect rx="6" ry="6" x="94" y="22" width="36" height="30" class="combo"/>
+<text x="112" y="37" class="combo tap">Q</text>
+</g>
+<g class="combo combopos-3">
+<rect rx="6" ry="6" x="150" y="21" width="36" height="30" class="combo"/>
+<text x="168" y="36" class="combo tap">T</text>
+</g>
+<g class="combo combopos-4">
+<rect rx="6" ry="6" x="94" y="134" width="36" height="30" class="combo"/>
+<text x="112" y="149" class="combo tap">Z</text>
+</g>
+<g class="combo combopos-5">
+<rect rx="6" ry="6" x="150" y="133" width="36" height="30" class="combo"/>
+<text x="168" y="148" class="combo tap">B</text>
+</g>
+<g class="combo combopos-6">
+<rect rx="6" ry="6" x="486" y="21" width="36" height="30" class="combo"/>
+<text x="504" y="36" class="combo tap">Y</text>
+</g>
+<g class="combo combopos-7">
+<rect rx="6" ry="6" x="542" y="22" width="36" height="30" class="combo"/>
+<text x="560" y="37" class="combo tap">P</text>
+</g>
+<g class="combo combopos-8">
+<rect rx="6" ry="6" x="486" y="133" width="36" height="30" class="combo"/>
+<text x="504" y="148" class="combo tap">N</text>
+</g>
+<g class="combo combopos-9">
+<rect rx="6" ry="6" x="542" y="134" width="36" height="30" class="combo"/>
+<text x="560" y="149" class="combo tap">/</text>
+</g>
 </g>
 </g>
 <g transform="translate(762, 0)" class="layer-WIN Extra">
@@ -704,9 +738,9 @@ path.combo {
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key"/>
 <text x="0" y="0" class="key tap">Win</text>
 </g>
-<g transform="translate(28, 193)" class="key keypos-20">
-<rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key"/>
-<text x="0" y="0" class="key tap">Ctl+Z</text>
+<g transform="translate(28, 193)" class="key held keypos-20">
+<rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key held"/>
+<text x="0" y="0" class="key held tap">Ctl+Z</text>
 </g>
 <g transform="translate(84, 157)" class="key keypos-21">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key"/>
@@ -740,9 +774,9 @@ path.combo {
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key"/>
 <text x="0" y="0" class="key tap">Ctl+X</text>
 </g>
-<g transform="translate(644, 193)" class="key held keypos-29">
-<rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key held"/>
-<text x="0" y="0" class="key held tap">Ctl+Z</text>
+<g transform="translate(644, 193)" class="key keypos-29">
+<rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key"/>
+<text x="0" y="0" class="key tap">Ctl+Z</text>
 </g>
 <g transform="translate(221, 221) rotate(15.0)" class="key keypos-30">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key"/>
@@ -955,7 +989,9 @@ path.combo {
 </g>
 <g transform="translate(140, 28)" class="key keypos-2">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key"/>
-<text x="0" y="0" class="key tap"><tspan style="font-size: 60%">&amp;u_to_U_E…</tspan></text>
+<text x="0" y="0" class="key tap">
+<tspan x="0" dy="-0.6em">Hold</tspan><tspan x="0" dy="1.2em">Scroll</tspan>
+</text>
 </g>
 <g transform="translate(196, 44)" class="key keypos-3">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key"/>
@@ -1043,9 +1079,6 @@ path.combo {
 </g>
 <g transform="translate(28, 193)" class="key keypos-20">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key"/>
-<text x="0" y="0" class="key tap">
-<tspan x="0" dy="-0.6em">Hold</tspan><tspan x="0" dy="1.2em">Scroll</tspan>
-</text>
 </g>
 <g transform="translate(84, 157)" class="key keypos-21">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key"/>
@@ -1727,6 +1760,7 @@ path.combo {
 <g transform="translate(140, 28)" class="key keypos-2">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key"/>
 <text x="0" y="0" class="key tap">E</text>
+<text x="0" y="24" class="key hold"><tspan style="font-size: 60%">Hold Scro…</tspan></text>
 </g>
 <g transform="translate(196, 44)" class="key keypos-3">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key"/>
@@ -1807,8 +1841,9 @@ path.combo {
 <g transform="translate(28, 193)" class="key keypos-20">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key"/>
 <text x="0" y="0" class="key tap">Z</text>
-<text x="0" y="24" class="key hold"><tspan style="font-size: 60%">Hold Scro…</tspan></text>
-</g>
+<a href="#MAC-Button">
+<text x="0" y="24" class="key hold layer-activator"><tspan style="font-size: 60%">MAC Button</tspan></text>
+</a></g>
 <g transform="translate(84, 157)" class="key keypos-21">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key"/>
 <text x="0" y="0" class="key tap">X</text>
@@ -1889,6 +1924,38 @@ path.combo {
 <a href="#MAC-Fun">
 <text x="422" y="315" class="combo hold layer-activator"><tspan style="font-size: 86%">MAC Fun</tspan></text>
 </a></g>
+<g class="combo combopos-2">
+<rect rx="6" ry="6" x="94" y="22" width="36" height="30" class="combo"/>
+<text x="112" y="37" class="combo tap">Q</text>
+</g>
+<g class="combo combopos-3">
+<rect rx="6" ry="6" x="150" y="21" width="36" height="30" class="combo"/>
+<text x="168" y="36" class="combo tap">T</text>
+</g>
+<g class="combo combopos-4">
+<rect rx="6" ry="6" x="94" y="134" width="36" height="30" class="combo"/>
+<text x="112" y="149" class="combo tap">Z</text>
+</g>
+<g class="combo combopos-5">
+<rect rx="6" ry="6" x="150" y="133" width="36" height="30" class="combo"/>
+<text x="168" y="148" class="combo tap">B</text>
+</g>
+<g class="combo combopos-6">
+<rect rx="6" ry="6" x="486" y="21" width="36" height="30" class="combo"/>
+<text x="504" y="36" class="combo tap">Y</text>
+</g>
+<g class="combo combopos-7">
+<rect rx="6" ry="6" x="542" y="22" width="36" height="30" class="combo"/>
+<text x="560" y="37" class="combo tap">P</text>
+</g>
+<g class="combo combopos-8">
+<rect rx="6" ry="6" x="486" y="133" width="36" height="30" class="combo"/>
+<text x="504" y="148" class="combo tap">N</text>
+</g>
+<g class="combo combopos-9">
+<rect rx="6" ry="6" x="542" y="134" width="36" height="30" class="combo"/>
+<text x="560" y="149" class="combo tap">/</text>
+</g>
 </g>
 </g>
 <g transform="translate(762, 1863)" class="layer-MAC Extra">
@@ -2296,9 +2363,9 @@ path.combo {
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key"/>
 <text x="0" y="0" class="key tap">Ctrl</text>
 </g>
-<g transform="translate(28, 193)" class="key keypos-20">
-<rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key"/>
-<text x="0" y="0" class="key tap">Gui+Z</text>
+<g transform="translate(28, 193)" class="key held keypos-20">
+<rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key held"/>
+<text x="0" y="0" class="key held tap">Gui+Z</text>
 </g>
 <g transform="translate(84, 157)" class="key keypos-21">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key"/>
@@ -2336,9 +2403,9 @@ path.combo {
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key"/>
 <text x="0" y="0" class="key tap">Gui+X</text>
 </g>
-<g transform="translate(644, 193)" class="key held keypos-29">
-<rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key held"/>
-<text x="0" y="0" class="key held tap">Gui+Z</text>
+<g transform="translate(644, 193)" class="key keypos-29">
+<rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key"/>
+<text x="0" y="0" class="key tap">Gui+Z</text>
 </g>
 <g transform="translate(221, 221) rotate(15.0)" class="key keypos-30">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key"/>
@@ -2563,8 +2630,9 @@ path.combo {
 </g>
 <g transform="translate(140, 28)" class="key keypos-2">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key"/>
-<text x="0" y="0" class="key tap">Extra</text>
-<text x="0" y="24" class="key hold">2x</text>
+<text x="0" y="0" class="key tap">
+<tspan x="0" dy="-0.6em">Hold</tspan><tspan x="0" dy="1.2em">Scroll</tspan>
+</text>
 </g>
 <g transform="translate(196, 44)" class="key keypos-3">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key"/>
@@ -2655,9 +2723,6 @@ path.combo {
 </g>
 <g transform="translate(28, 193)" class="key keypos-20">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key"/>
-<text x="0" y="0" class="key tap">
-<tspan x="0" dy="-0.6em">Hold</tspan><tspan x="0" dy="1.2em">Scroll</tspan>
-</text>
 </g>
 <g transform="translate(84, 157)" class="key keypos-21">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key"/>

@@ -5,11 +5,11 @@
 
 #define MIRYOKU_NAV_VI
 
-// Base Z: tap letter, hold touchpad scroll (replaces Button-layer hold).
+// Base E: tap letter, hold touchpad scroll; Z restores its Button-layer hold.
 #define MIRYOKU_LAYER_BASE \
-&kp Q,             &kp W,             &kp E,             &kp R,             &kp T,             &kp Y,             &kp U,             &kp I,             &kp O,             &kp P,             \
+&kp Q,             &kp W,             &tako_e_scroll 0 E,             &kp R,             &kp T,             &kp Y,             &kp U,             &kp I,             &kp O,             &kp P,             \
 U_MT(LGUI, A),     U_MT(LALT, S),     U_MT(LCTRL, D),    U_MT(LSHFT, F),    &kp G,             &kp H,             U_MT(LSHFT, J),    U_MT(LCTRL, K),    U_MT(LALT, L),     U_MT(LGUI, SQT),   \
-&tako_z_scroll 0 Z, U_MT(RALT, X),     &kp C,             &kp V,             &kp B,             &kp N,             &kp M,             &kp COMMA,         U_MT(RALT, DOT),   U_LT(U_BUTTON, SLASH),\
+U_LT(U_BUTTON, Z), U_MT(RALT, X),     &kp C,             &kp V,             &kp B,             &kp N,             &kp M,             &kp COMMA,         U_MT(RALT, DOT),   U_LT(U_BUTTON, SLASH),\
 U_NP,              U_NP,              U_LT(U_MEDIA, ESC),U_LT(U_NAV, SPACE),U_LT(U_MOUSE, TAB),U_LT(U_SYM, RET),  U_LT(U_NUM, BSPC), U_LT(U_FUN, DEL),  U_NP,              U_NP
 
 // Windows boots by default. tako_modes.dtsi reuses these layers for Mac.
@@ -37,10 +37,10 @@ U_NP,                  U_NP,                  U_NA,                  U_NA,      
 &kp TILDE,             &kp EXCL,              &kp AT,                &kp HASH,              &kp PIPE,              U_NA,                  &u_to_U_SYM,           &kp LPAR,              &kp RPAR,              U_NA, \
 U_NP,                  U_NP,                  &kp LPAR,              &kp RPAR,              &kp UNDER,             U_NA,                  U_NA,                  U_NA,                  U_NP,                  U_NP
 
-// Mouse Q/T adjust pointer speed; A/G adjust scroll; Z holds scroll.
+// Mouse Q/T adjust pointer speed; A/G adjust scroll; E holds scroll.
 // Keep Miryoku clipboard, movement and wheel keys; A is a speed control.
 #define MIRYOKU_LAYER_MOUSE \
-&ptr_spd 0 3, &u_to_U_TAP, &u_to_U_EXTRA, &u_to_U_BASE, &ptr_spd 0 4, U_RDO, U_PST, U_CPY, U_CUT, U_UND, \
+&ptr_spd 0 3, &u_to_U_TAP, &drgscrl, &u_to_U_BASE, &ptr_spd 0 4, U_RDO, U_PST, U_CPY, U_CUT, U_UND, \
 &ptr_spd 1 3, &kp LALT, &kp LCTRL, &kp LSHFT, &ptr_spd 1 4, U_MS_L, U_MS_D, U_MS_U, U_MS_R, &ptr_spd 1 3, \
-&drgscrl, &kp RALT, &u_to_U_SYM, &u_to_U_MOUSE, U_NA, U_WH_L, U_WH_D, U_WH_U, U_WH_R, &ptr_spd 1 4, \
+U_NA, &kp RALT, &u_to_U_SYM, &u_to_U_MOUSE, U_NA, U_WH_L, U_WH_D, U_WH_U, U_WH_R, &ptr_spd 1 4, \
 U_NP, U_NP, U_NA, &tako_pointer_reset, U_NA, U_BTN2, U_BTN1, U_BTN3, U_NP, U_NP

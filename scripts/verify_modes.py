@@ -79,7 +79,25 @@ def verify(path):
         assert binding(layers[index], 29) == ('out', (0,))
 
     combos = edt.get_node('/combos').children
-    assert len(combos) == 24
+    assert len(combos) == 32
+    alpha = {
+        'q': ((1, 2), 0x14), 't': ((2, 3), 0x17),
+        'z': ((21, 22), 0x1D), 'b': ((22, 23), 0x05),
+        'y': ((6, 7), 0x1C), 'p': ((8, 7), 0x13),
+        'n': ((26, 27), 0x11), 'slash': ((27, 28), 0x38),
+    }
+    for name, (positions, key) in alpha.items():
+        node = combos['tako_alpha_' + name]
+        assert node.props['layers'].val == [0, 10]
+        assert tuple(node.props['key-positions'].val) == positions
+        assert node.props['timeout-ms'].val == 50
+        assert binding(node, 0) == ('kp', (KEY | key,))
+    for index in (0, 10):
+        assert binding(layers[index], 2) == ('tako_e_scroll', (0, KEY | 0x08))
+        assert binding(layers[index], 20) == ('u_lt', (index + 3, KEY | 0x1D))
+    for index in (5, 15):
+        assert binding(layers[index], 2) == ('drgscrl', ())
+        assert binding(layers[index], 20) == ('none', ())
     for name, win in combos.items():
         if not name.startswith('thumbcombos_'):
             continue
@@ -90,7 +108,7 @@ def verify(path):
         mn, md = binding(mac, 0)
         assert wn == mn
         assert md == ((wd[0] + 10, wd[1]) if wn == 'lt' else wd)
-    print(f'{path}: 20 layers / 34 positions / 24 combos; mode bindings verified')
+    print(f'{path}: 20 layers / 34 positions / 32 combos; mode bindings verified')
 
 
 if __name__ == '__main__':

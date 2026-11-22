@@ -4,7 +4,8 @@ layers:
   WIN Base:
   - Q
   - W
-  - E
+  - t: E
+    h: Hold Scroll
   - R
   - T
   - Y
@@ -31,7 +32,7 @@ layers:
   - t: ''''
     h: Win
   - t: Z
-    h: Hold Scroll
+    h: WIN Button
   - t: X
     h: AltGr
   - C
@@ -159,17 +160,17 @@ layers:
   - Ctrl
   - Alt
   - Win
-  - Ctl+Z
-  - Ctl+X
-  - Ctl+C
-  - Ctl+V
-  - Ctl+Y
-  - Ctl+Y
-  - Ctl+V
-  - Ctl+C
-  - Ctl+X
   - t: Ctl+Z
     type: held
+  - Ctl+X
+  - Ctl+C
+  - Ctl+V
+  - Ctl+Y
+  - Ctl+Y
+  - Ctl+V
+  - Ctl+C
+  - Ctl+X
+  - Ctl+Z
   - Mouse 1
   - Mouse 2
   - Mouse 2
@@ -213,7 +214,7 @@ layers:
   WIN Mouse:
   - Pointer -
   - '&u_to_U_TAP'
-  - '&u_to_U_EXTRA'
+  - Hold Scroll
   - '&u_to_U_BASE'
   - Pointer +
   - Ctl+Y
@@ -231,7 +232,7 @@ layers:
   - Mouse U
   - Mouse R
   - Scroll -
-  - Hold Scroll
+  - ''
   - AltGr
   - '&u_to_U_SYM'
   - '&u_to_U_MOUSE'
@@ -396,7 +397,8 @@ layers:
   MAC Base:
   - Q
   - W
-  - E
+  - t: E
+    h: Hold Scroll
   - R
   - T
   - Y
@@ -423,7 +425,7 @@ layers:
   - t: ''''
     h: Ctrl
   - t: Z
-    h: Hold Scroll
+    h: MAC Button
   - t: X
     h: AltGr
   - C
@@ -551,17 +553,17 @@ layers:
   - Cmd
   - Alt
   - Ctrl
-  - Gui+Z
-  - Gui+X
-  - Gui+C
-  - Gui+V
-  - Sft+Gui+Z
-  - Sft+Gui+Z
-  - Gui+V
-  - Gui+C
-  - Gui+X
   - t: Gui+Z
     type: held
+  - Gui+X
+  - Gui+C
+  - Gui+V
+  - Sft+Gui+Z
+  - Sft+Gui+Z
+  - Gui+V
+  - Gui+C
+  - Gui+X
+  - Gui+Z
   - Mouse 1
   - Mouse 2
   - Mouse 2
@@ -611,8 +613,7 @@ layers:
   - Pointer -
   - t: Tap
     h: 2x
-  - t: Extra
-    h: 2x
+  - Hold Scroll
   - t: Base
     h: 2x
   - Pointer +
@@ -631,7 +632,7 @@ layers:
   - Mouse U
   - Mouse R
   - Scroll -
-  - Hold Scroll
+  - ''
   - AltGr
   - t: Sym
     h: 2x
@@ -1022,3 +1023,59 @@ combos:
   - MAC Media
   align: bottom
   offset: 0.5
+- p:
+  - 1
+  - 2
+  k: Q
+  l:
+  - WIN Base
+  - MAC Base
+- p:
+  - 2
+  - 3
+  k: T
+  l:
+  - WIN Base
+  - MAC Base
+- p:
+  - 21
+  - 22
+  k: Z
+  l:
+  - WIN Base
+  - MAC Base
+- p:
+  - 22
+  - 23
+  k: B
+  l:
+  - WIN Base
+  - MAC Base
+- p:
+  - 6
+  - 7
+  k: Y
+  l:
+  - WIN Base
+  - MAC Base
+- p:
+  - 8
+  - 7
+  k: P
+  l:
+  - WIN Base
+  - MAC Base
+- p:
+  - 26
+  - 27
+  k: N
+  l:
+  - WIN Base
+  - MAC Base
+- p:
+  - 27
+  - 28
+  k: /
+  l:
+  - WIN Base
+  - MAC Base

@@ -1,0 +1,54 @@
+/* Default-layer alpha combos; positions are the physical 34-key mapping. */
+/ {
+  combos {
+    compatible = "zmk,combos";
+    tako_alpha_q {
+      layers = <0 10>;
+      key-positions = <1 2>;
+      bindings = <&kp Q>;
+      timeout-ms = <50>;
+    };
+    tako_alpha_t {
+      layers = <0 10>;
+      key-positions = <2 3>;
+      bindings = <&kp T>;
+      timeout-ms = <50>;
+    };
+    tako_alpha_z {
+      layers = <0 10>;
+      key-positions = <21 22>;
+      bindings = <&kp Z>;
+      timeout-ms = <50>;
+    };
+    tako_alpha_b {
+      layers = <0 10>;
+      key-positions = <22 23>;
+      bindings = <&kp B>;
+      timeout-ms = <50>;
+    };
+    tako_alpha_y {
+      layers = <0 10>;
+      key-positions = <6 7>;
+      bindings = <&kp Y>;
+      timeout-ms = <50>;
+    };
+    tako_alpha_p {
+      layers = <0 10>;
+      key-positions = <8 7>;
+      bindings = <&kp P>;
+      timeout-ms = <50>;
+    };
+    tako_alpha_n {
+      layers = <0 10>;
+      key-positions = <26 27>;
+      bindings = <&kp N>;
+      timeout-ms = <50>;
+    };
+    tako_alpha_slash {
+      layers = <0 10>;
+      key-positions = <27 28>;
+      bindings = <&kp SLASH>;
+      timeout-ms = <50>;
+    };
+  };
+};
