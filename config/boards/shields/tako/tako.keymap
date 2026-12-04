@@ -5,10 +5,15 @@
  * SPDX-License-Identifier: MIT
  */
 
-#include "../../../../modules/miryoku/custom_config.h"
-#include "../../../../modules/miryoku/mapping/34/ferris.h"
-#include "../../../../modules/miryoku/tako_modes.dtsi"
-#include "../../../../modules/miryoku/tako_alpha_combos.dtsi"
+//#include "../../../../modules/miryoku/custom_config.h"
+//#include "../../../../modules/miryoku/mapping/34/ferris.h"
+//#include "../../../../modules/miryoku/tako_modes.dtsi"
+//#include "../../../../modules/miryoku/tako_alpha_combos.dtsi"
+
+#include "/__w/tako-config/tako-config/modules/miryoku/custom_config.h"
+#include "/__w/tako-config/tako-config/modules/miryoku/mapping/34/ferris.h"
+#include "/__w/tako-config/tako-config/modules/miryoku/tako_modes.dtsi"
+#include "/__w/tako-config/tako-config/modules/miryoku/tako_alpha_combos.dtsi"
 
 // #include <behaviors.dtsi>
 // #include <dt-bindings/zmk/keys.h>
